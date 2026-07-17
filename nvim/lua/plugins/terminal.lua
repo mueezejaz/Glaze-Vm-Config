@@ -8,6 +8,7 @@ return {
       { "<C-S-n>", desc = "Toggle terminal" },
       { "<C-S-]>", desc = "Next terminal" },
       { "<C-S-[>", desc = "Prev terminal" },
+      { "<leader>nt", desc = "New named terminal" },
       { "<leader>tt", desc = "List terminals" },
       { "<leader><leader>", desc = "List terminals" },
     },

@@ -9,6 +9,7 @@ return {
         "lua-language-server",
         "clangd",
         "typescript-language-server",
+        "html-lsp",
         "prettier",
       },
     },
@@ -47,6 +48,12 @@ return {
         filetypes = { "javascript", "javascriptreact", "typescript", "typescriptreact" },
       })
       vim.lsp.enable("ts_ls")
+
+      vim.lsp.config("html", {
+        capabilities = capabilities,
+        filetypes = { "html" },
+      })
+      vim.lsp.enable("html")
 
       vim.lsp.handlers["textDocument/hover"] = function(err, result, ctx, config)
         config = vim.tbl_deep_extend("force", config or {}, { border = "single" })

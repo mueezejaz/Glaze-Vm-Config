@@ -27,6 +27,7 @@ nvim/
       core.lua              -- gitsigns, which-key, grug-far
       undotree.lua          -- undotree + vim-fubitive
       comment.lua           -- Comment.nvim
+      autotag.lua           -- nvim-ts-autotag (HTML tag auto-close/rename)
       terminal.lua          -- Lazy spec for the custom terminal module
 ```
 
@@ -103,6 +104,7 @@ nvim/
 | Prev terminal | `<C-S-[>` |
 | Increase terminal height | `<C-S-i>` |
 | Decrease terminal height | `<C-S-d>` |
+| New named terminal | `<leader>nt` |
 | List terminals | `<leader>tt` / `<leader><leader>` |
 | Exit terminal mode | `EE` |
 
@@ -148,7 +150,7 @@ nvim/
 | **blink.cmp** | Autocompletion |
 | **LuaSnip** | Snippet engine |
 | **conform.nvim** | Auto-format on save |
-| **nvim-lspconfig** | LSP client (clangd, lua_ls, ts_ls, cmake) |
+| **nvim-lspconfig** | LSP client (clangd, lua_ls, ts_ls, cmake, html) |
 | **mason.nvim** | LSP/formatter installer |
 | **render-markdown.nvim** | Inline markdown rendering |
 | **gitsigns.nvim** | Git decorations |
@@ -159,6 +161,7 @@ nvim/
 | **mini.surround** | Paired delimiter ops — `sa`/`S` add, `sd` delete, `sr` replace |
 | **undotree** | Visual undo history |
 | **Comment.nvim** | Toggle comments |
+| **nvim-ts-autotag** | Auto-close & rename HTML/XML tags |
 
 ## Install
 

@@ -56,6 +56,28 @@ local function toggle_terminal(idx, force_split)
   set_active_highlight(term_index)
 end
 
+local function create_named_terminal(name)
+  vim.cmd("enew")
+  vim.cmd("terminal")
+  local buf = vim.api.nvim_get_current_buf()
+  if name and name ~= "" then
+    vim.api.nvim_buf_set_name(buf, "term://" .. name)
+  end
+  vim.cmd("startinsert!")
+  term_index = term_index + 1
+  terminals[term_index] = { buf = buf, win = vim.api.nvim_get_current_win() }
+  active_term = term_index
+  set_active_highlight(term_index)
+end
+
+local function named_terminal_prompt()
+  vim.ui.input({ prompt = "Terminal name: " }, function(name)
+    if name and name ~= "" then
+      create_named_terminal(name)
+    end
+  end)
+end
+
 local function get_terminal_bufs()
   local bufs = {}
   for _, buf in ipairs(vim.api.nvim_list_bufs()) do
@@ -158,6 +180,7 @@ vim.keymap.set("n", "<C-S-i>", ":resize +2<CR>", { noremap = true, silent = true
 vim.keymap.set("n", "<C-S-d>", ":resize -2<CR>", { noremap = true, silent = true })
 vim.keymap.set("t", "<C-S-i>", [[<C-\><C-n>:resize +2<CR>i]], { noremap = true, silent = true })
 vim.keymap.set("t", "<C-S-d>", [[<C-\><C-n>:resize -2<CR>i]], { noremap = true, silent = true })
+vim.keymap.set("n", "<leader>nt", named_terminal_prompt, { noremap = true, silent = true, desc = "New named terminal" })
 vim.keymap.set("n", "<leader>tt", telescope_terminals, { noremap = true, silent = true, desc = "List terminals" })
 vim.keymap.set("n", "<leader><leader>", telescope_terminals, { noremap = true, silent = true, desc = "List terminals" })
 
