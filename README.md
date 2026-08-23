@@ -24,6 +24,37 @@ You can read the full detail for each tool in its own README:
 
 ---
 
+## Automated Setup
+
+Run this from the repo root to install all dependencies **and** deploy every config in one go:
+
+```powershell
+.\setup.ps1
+```
+
+The script is idempotent (safe to re-run) and handles everything:
+
+**Dependencies it installs:**
+- `pwsh` (PowerShell 7) and `ripgrep` via winget
+- Oh My Posh as a native exe (`%LOCALAPPDATA%\Programs\oh-my-posh`) — avoids the slower Microsoft Store/MSIX version
+- `typescript-language-server` + `typescript@5` globally via npm
+
+> **Note:** TypeScript is pinned to v5 because TypeScript 7+ dropped `lib/tsserver.js`, which `typescript-language-server` requires.
+
+**Configs it deploys:**
+
+| Tool | Destination |
+|------|-------------|
+| GlazeWM | `%USERPROFILE%\.glzr\glazewm\config.yaml` |
+| WezTerm | `%USERPROFILE%\.config\wezterm\wezterm.lua` |
+| Neovim | `%LOCALAPPDATA%\nvim` |
+| VS Code | `%APPDATA%\Code\User` (skipped if VS Code isn't installed) |
+| PowerShell profile + Oh My Posh theme | `%USERPROFILE%\Documents\PowerShell` |
+
+Restart your terminal afterwards so PATH changes take effect.
+
+---
+
 ## 1. GlazeWM
 
 [Full details →](./glazewm/README.md)
@@ -246,8 +277,10 @@ Restart Neovim or run `:Lazy! sync`.
 ### Setup
 
 ```powershell
-Copy-Item -Path ".\wezterm\.wezterm.lua" -Destination "$env:USERPROFILE\.wezterm.lua" -Force
+Copy-Item -Path ".\wezterm\.wezterm.lua" -Destination "$env:USERPROFILE\.config\wezterm\wezterm.lua" -Force
 ```
+
+> **Note:** the file must be named `wezterm.lua` (no leading dot) inside `.config\wezterm\`. The dotted name only works when placed directly in `%USERPROFILE%`.
 
 Restart WezTerm or reload with `Ctrl+Shift+L`.
 
@@ -255,7 +288,13 @@ Restart WezTerm or reload with `Ctrl+Shift+L`.
 
 ## Quick Deploy
 
-Run this from the repo root to copy all configs at once:
+The easiest way — run the bootstrap script (installs dependencies + deploys everything):
+
+```powershell
+.\setup.ps1
+```
+
+Or manually copy each config:
 
 ```powershell
 # GlazeWM
@@ -271,7 +310,7 @@ Copy-Item -Path ".\oh-my-posh\in.json" -Destination "$env:USERPROFILE\Documents\
 Copy-Item -Path ".\nvim\*" -Destination "$env:LOCALAPPDATA\nvim" -Recurse -Force
 
 # WezTerm
-Copy-Item -Path ".\wezterm\.wezterm.lua" -Destination "$env:USERPROFILE\.wezterm.lua" -Force
+Copy-Item -Path ".\wezterm\.wezterm.lua" -Destination "$env:USERPROFILE\.config\wezterm\wezterm.lua" -Force
 
 # VS Code
 Copy-Item -Path ".\vscode\settings.json" -Destination "$env:APPDATA\Code\User\settings.json" -Force
