@@ -32,8 +32,8 @@
       }, []);
 
       function getBatteryIcon(batteryOutput) {
-        const charging = batteryOutput.isCharging;
-        const colorClass = charging ? 'battery-charging' : '';
+        const isPlugged = batteryOutput.state === 'charging' || batteryOutput.state === 'full';
+        const colorClass = isPlugged ? 'battery-charging' : '';
         if (batteryOutput.chargePercent > 90) return <i className={`nf nf-fa-battery_4 ${colorClass}`}></i>;
         if (batteryOutput.chargePercent > 70) return <i className={`nf nf-fa-battery_3 ${colorClass}`}></i>;
         if (batteryOutput.chargePercent > 40) return <i className={`nf nf-fa-battery_2 ${colorClass}`}></i>;
@@ -73,8 +73,8 @@
               </div>
             )}
             {output.battery && (
-              <div className={`pill ${output.battery.isCharging ? 'battery-plugged' : ''}`}>
-                {output.battery.isCharging && <i className="nf nf-md-power_plug charge-icon"></i>}
+              <div className={`pill ${(output.battery.state === 'charging' || output.battery.state === 'full') ? 'battery-plugged' : ''}`}>
+                {(output.battery.state === 'charging' || output.battery.state === 'full') && <i className="nf nf-md-power_plug charge-icon"></i>}
                 {getBatteryIcon(output.battery)}
                 <span>{Math.round(output.battery.chargePercent)}%</span>
               </div>
