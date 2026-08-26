@@ -69,16 +69,19 @@ body {
   color: rgba(239, 68, 68, 0.95);
 }
 
-.pill.charging {
-  position: relative;
+.battery-charging {
+  color: rgba(74, 222, 128, 0.95) !important;
 }
 
-.pill.charging .charging-icon {
-  position: absolute;
-  font-size: 9px;
-  left: 7px;
-  top: 2px;
-  color: rgba(74, 222, 128, 0.9);
+.pill.battery-plugged {
+  background: rgba(74, 222, 128, 0.15);
+  color: rgba(74, 222, 128, 0.95);
+}
+
+.pill.battery-plugged .charge-icon {
+  font-size: 11px;
+  margin-right: -2px;
+  color: rgba(74, 222, 128, 0.95);
 }
 
 .workspace {

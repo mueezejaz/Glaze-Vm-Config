@@ -32,11 +32,13 @@
       }, []);
 
       function getBatteryIcon(batteryOutput) {
-        if (batteryOutput.chargePercent > 90) return <i className="nf nf-fa-battery_4"></i>;
-        if (batteryOutput.chargePercent > 70) return <i className="nf nf-fa-battery_3"></i>;
-        if (batteryOutput.chargePercent > 40) return <i className="nf nf-fa-battery_2"></i>;
-        if (batteryOutput.chargePercent > 20) return <i className="nf nf-fa-battery_1"></i>;
-        return <i className="nf nf-fa-battery_0"></i>;
+        const charging = batteryOutput.isCharging;
+        const colorClass = charging ? 'battery-charging' : '';
+        if (batteryOutput.chargePercent > 90) return <i className={`nf nf-fa-battery_4 ${colorClass}`}></i>;
+        if (batteryOutput.chargePercent > 70) return <i className={`nf nf-fa-battery_3 ${colorClass}`}></i>;
+        if (batteryOutput.chargePercent > 40) return <i className={`nf nf-fa-battery_2 ${colorClass}`}></i>;
+        if (batteryOutput.chargePercent > 20) return <i className={`nf nf-fa-battery_1 ${colorClass}`}></i>;
+        return <i className={`nf nf-fa-battery_0 ${colorClass}`}></i>;
       }
 
       return (
@@ -71,8 +73,8 @@
               </div>
             )}
             {output.battery && (
-              <div className={`pill ${output.battery.isCharging ? 'charging' : ''}`}>
-                {output.battery.isCharging && <i className="nf nf-md-power_plug charging-icon"></i>}
+              <div className={`pill ${output.battery.isCharging ? 'battery-plugged' : ''}`}>
+                {output.battery.isCharging && <i className="nf nf-md-power_plug charge-icon"></i>}
                 {getBatteryIcon(output.battery)}
                 <span>{Math.round(output.battery.chargePercent)}%</span>
               </div>
