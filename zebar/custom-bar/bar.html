@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="https://www.nerdfonts.com/assets/css/webfont.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://unpkg.com/@babel/standalone@7.25.6/babel.min.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="text/babel" data-type="module">
+    import React, { useState, useEffect } from 'https://esm.sh/react@18?dev';
+    import { createRoot } from 'https://esm.sh/react-dom@18/client?dev';
+    import * as zebar from 'https://esm.sh/zebar@3.0';
+
+    const providers = zebar.createProviderGroup({
+      glazewm: { type: 'glazewm' },
+      cpu: { type: 'cpu' },
+      memory: { type: 'memory' },
+      battery: { type: 'battery' },
+      date: { type: 'date', formatting: 'EEE d MMM t' },
+    });
+
+    createRoot(document.getElementById('root')).render(<App />);
+
+    function App() {
+      const [output, setOutput] = useState(providers.outputMap);
+
+      useEffect(() => {
+        providers.onOutput(() => setOutput(providers.outputMap));
+      }, []);
+
+      function getBatteryIcon(batteryOutput) {
+        if (batteryOutput.chargePercent > 90) return <i className="nf nf-fa-battery_4"></i>;
+        if (batteryOutput.chargePercent > 70) return <i className="nf nf-fa-battery_3"></i>;
+        if (batteryOutput.chargePercent > 40) return <i className="nf nf-fa-battery_2"></i>;
+        if (batteryOutput.chargePercent > 20) return <i className="nf nf-fa-battery_1"></i>;
+        return <i className="nf nf-fa-battery_0"></i>;
+      }
+
+      return (
+        <div className="bar">
+          <div className="group left">
+            {output.glazewm && output.glazewm.currentWorkspaces.map(ws => (
+              <button
+                key={ws.name}
+                className={`workspace ${ws.hasFocus ? 'focused' : ''} ${ws.isDisplayed ? 'displayed' : ''}`}
+                onClick={() => output.glazewm.runCommand(`focus --workspace ${ws.name}`)}
+              >
+                {ws.displayName ?? ws.name}
+              </button>
+            ))}
+          </div>
+
+          <div className="group center">
+            <div className="pill clock">{output.date?.formatted}</div>
+          </div>
+
+          <div className="group right">
+            {output.cpu && (
+              <div className={`pill ${output.cpu.usage > 85 ? 'high' : ''}`}>
+                <i className="nf nf-oct-cpu"></i>
+                <span>{Math.round(output.cpu.usage)}%</span>
+              </div>
+            )}
+            {output.memory && (
+              <div className={`pill ${output.memory.usage > 90 ? 'high' : ''}`}>
+                <i className="nf nf-fae-chip"></i>
+                <span>{Math.round(output.memory.usage)}%</span>
+              </div>
+            )}
+            {output.battery && (
+              <div className={`pill ${output.battery.isCharging ? 'charging' : ''}`}>
+                {output.battery.isCharging && <i className="nf nf-md-power_plug charging-icon"></i>}
+                {getBatteryIcon(output.battery)}
+                <span>{Math.round(output.battery.chargePercent)}%</span>
+              </div>
+            )}
+          </div>
+        </div>
+      );
+    }
+  </script>
+</body>
+</html>
