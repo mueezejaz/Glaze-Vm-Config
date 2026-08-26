@@ -1,27 +1,51 @@
 return {
   {
-    "whoissethdaniel/mason-tool-installer.nvim",
+    "williamboman/mason.nvim",
+    cmd = "Mason",
+    config = function()
+      require("mason").setup({
+        PATH = "append",
+      })
+    end,
+  },
+  {
+    "williamboman/mason-lspconfig.nvim",
+    dependencies = { "williamboman/mason.nvim" },
+    config = function()
+      require("mason-lspconfig").setup({
+        ensure_installed = {
+          "lua_ls",
+          "clangd",
+          "ts_ls",
+          "html",
+          "cssls",
+        },
+        automatic_installation = true,
+      })
+    end,
+  },
+  {
+    "WhoIsSetDaniel/mason-tool-installer.nvim",
     dependencies = { "williamboman/mason.nvim", "williamboman/mason-lspconfig.nvim" },
-    event = "VeryLazy",
+    cmd = { "MasonInstall", "MasonUpdate" },
     opts = {
       ensure_installed = {
         "stylua",
-        "lua-language-server",
-        "clangd",
-        "typescript-language-server",
-        "html-lsp",
         "prettier",
       },
     },
     config = function(_, opts)
-      require("mason").setup()
-      require("mason-lspconfig").setup()
       require("mason-tool-installer").setup(opts)
+      require("mason-tool-installer").run_on_start()
     end,
   },
   {
     "neovim/nvim-lspconfig",
-    dependencies = { "saghen/blink.cmp" },
+    dependencies = {
+      "saghen/blink.cmp",
+      "williamboman/mason.nvim",
+      "williamboman/mason-lspconfig.nvim",
+    },
     event = { "BufReadPre", "BufNewFile" },
     config = function()
       local capabilities = require("blink.cmp").get_lsp_capabilities()
@@ -40,9 +64,6 @@ return {
       vim.lsp.config("clangd", { capabilities = capabilities })
       vim.lsp.enable("clangd")
 
-      vim.lsp.config("cmake", { capabilities = capabilities })
-      vim.lsp.enable("cmake")
-
       vim.lsp.config("ts_ls", {
         capabilities = capabilities,
         filetypes = { "javascript", "javascriptreact", "typescript", "typescriptreact" },
@@ -54,6 +75,12 @@ return {
         filetypes = { "html" },
       })
       vim.lsp.enable("html")
+
+      vim.lsp.config("cssls", {
+        capabilities = capabilities,
+        filetypes = { "css", "scss", "less" },
+      })
+      vim.lsp.enable("cssls")
 
       vim.lsp.handlers["textDocument/hover"] = function(err, result, ctx, config)
         config = vim.tbl_deep_extend("force", config or {}, { border = "single" })
