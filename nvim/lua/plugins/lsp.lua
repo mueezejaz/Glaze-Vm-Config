@@ -67,6 +67,10 @@ return {
       vim.lsp.config("ts_ls", {
         capabilities = capabilities,
         filetypes = { "javascript", "javascriptreact", "typescript", "typescriptreact" },
+        root_dir = function(bufnr, on_dir)
+          local root = vim.fs.root(bufnr, { "package-lock.json", "yarn.lock", "pnpm-lock.yaml", "bun.lockb", "bun.lock", ".git", "tsconfig.json", "jsconfig.json", "package.json" })
+          on_dir(root or vim.fn.getcwd())
+        end,
       })
       vim.lsp.enable("ts_ls")
 
@@ -118,6 +122,13 @@ return {
           vim.keymap.set("n", "gr", function()
             require("telescope.builtin").lsp_references()
           end, bufopts)
+          vim.keymap.set("n", "gru", function()
+            local word = vim.fn.expand("<cword>")
+            require("telescope.builtin").grep_string({
+              search = word,
+              default_text = word,
+            })
+          end, { noremap = true, silent = true, buffer = bufnr, desc = "Find usages (grep)" })
           if client and client.server_capabilities.documentHighlightProvider then
             local highlight_augroup = vim.api.nvim_create_augroup("kickstart-lsp-highlight", { clear = false })
             vim.api.nvim_create_autocmd("CursorHold", {
